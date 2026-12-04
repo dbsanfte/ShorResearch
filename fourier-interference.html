@@ -1,0 +1,57 @@
+<div id="shor-interference">
+  <h3>How four repeats interfere</h3>
+  <label class="form-label" for="shor-frequency">Frequency in turns per exponent step
+    <select class="form-select" id="shor-frequency">
+      <option value="1">1/16 turn</option>
+      <option value="2">1/8 turn</option>
+      <option value="4" selected>1/4 turn</option>
+      <option value="8">1/2 turn</option>
+      <option value="12">3/4 turn</option>
+    </select>
+  </label>
+  <div class="shor-dials" aria-label="Wave directions at four exponents with remainder one"></div>
+  <p aria-live="polite"></p>
+</div>
+<style>
+  #shor-interference {display:grid;gap:calc(var(--font-size-base) * .75)}
+  #shor-interference label {justify-self:start}
+  #shor-interference .shor-dials {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));max-width:34rem}
+  #shor-interference .shor-dial {display:grid;justify-items:center;gap:calc(var(--font-size-base) * .25)}
+  #shor-interference svg {display:block;width:85%;max-width:5rem;color:var(--viz-series-1)}
+</style>
+<script>
+(() => {
+  const root = document.getElementById('shor-interference');
+  const frequency = root.querySelector('select');
+  const dials = root.querySelector('.shor-dials');
+  const status = root.querySelector('[aria-live]');
+  const exponents = [0, 4, 8, 12];
+  const hands = exponents.map(x => {
+    const item = document.createElement('div');
+    item.className = 'shor-dial';
+    item.innerHTML = '<svg viewBox="0 0 68 68" aria-hidden="true"><circle cx="34" cy="34" r="30" fill="none" stroke="var(--border)"/><g><line x1="34" y1="34" x2="57" y2="34" stroke="currentColor" stroke-width="3"/><path d="M59 34 L50 29 L50 39 Z" fill="currentColor"/></g></svg><span class="tabular-nums">x = ' + x + '</span>';
+    dials.append(item);
+    return item.querySelector('g');
+  });
+  function draw() {
+    const k = Number(frequency.value);
+    exponents.forEach((x, i) => {
+      hands[i].setAttribute('transform', 'rotate(' + (-360 * x * k / 16) + ' 34 34)');
+    });
+    status.textContent = k % 4 === 0 ? 'All four arrows line up. Their contributions add.' : 'The arrows point in opposing pairs. Their contributions cancel.';
+  }
+  function restore(state) {
+    const k = state?.modelContent?.frequencyIndex;
+    frequency.value = [1, 2, 4, 8, 12].includes(k) ? String(k) : '4';
+    draw();
+  }
+  restore(window.openai?.widgetState);
+  window.addEventListener('openai:set_globals', event => {
+    if (event.detail?.globals && 'widgetState' in event.detail.globals) restore(event.detail.globals.widgetState);
+  });
+  frequency.addEventListener('change', () => {
+    draw();
+    window.openai?.setWidgetState?.({modelContent:{frequencyIndex:Number(frequency.value)}})?.catch(() => {});
+  });
+})();
+</script>
