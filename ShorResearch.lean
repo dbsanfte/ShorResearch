@@ -34,6 +34,7 @@ import ShorResearch.PauliDephasing
 import ShorResearch.WhiteBoxCircuitBarriers
 import ShorResearch.WhiteBoxAlgebraBarriers
 import ShorResearch.ApproximateDequantBarriers
+import ShorResearch.GeneralQftAndTransferBarriers
 import ShorResearch.FourierLagCount
 import ShorResearch.FourierOrbitMass
 import ShorResearch.DenominatorOverlap
