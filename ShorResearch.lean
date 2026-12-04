@@ -29,9 +29,11 @@ import ShorResearch.ScatteredFourier
 import ShorResearch.ScatteredReadout
 import ShorResearch.ReadoutPhaseTransition
 import ShorResearch.ReadoutLowerBounds
+import ShorResearch.OffDiagonalStructure
 import ShorResearch.PauliDephasing
 import ShorResearch.WhiteBoxCircuitBarriers
 import ShorResearch.WhiteBoxAlgebraBarriers
+import ShorResearch.ApproximateDequantBarriers
 import ShorResearch.FourierLagCount
 import ShorResearch.FourierOrbitMass
 import ShorResearch.DenominatorOverlap
