@@ -1,5 +1,4 @@
-import Mathlib.Data.Nat.Choose.Basic
-import Mathlib.Data.Nat.GCD.Basic
+import ShorResearch.Common
 
 namespace ShorResearch
 
@@ -8,14 +7,9 @@ namespace ShorResearch
 theorem factor_of_nonzero_choose_mod (n k : ℕ) (hk : 0 < k) (hkn : k < n)
     (hcoeff : n.choose k % n ≠ 0) :
     1 < k.gcd n ∧ k.gcd n < n ∧ k.gcd n ∣ n := by
-  have hdiv : n ∣ n.choose k * k := by
-    obtain ⟨i, rfl⟩ := Nat.exists_eq_succ_of_ne_zero (Nat.ne_of_gt (hk.trans hkn))
-    obtain ⟨j, rfl⟩ := Nat.exists_eq_succ_of_ne_zero (Nat.ne_of_gt hk)
-    exact ⟨i.choose j, (Nat.add_one_mul_choose_eq i j).symm⟩
   have hnontrivial : k.gcd n ≠ 1 := by
     intro hone
-    have hcop : k.Coprime n := hone
-    exact hcoeff (Nat.mod_eq_zero_of_dvd (hcop.symm.dvd_of_dvd_mul_right hdiv))
+    exact hcoeff (Nat.mod_eq_zero_of_dvd (dvd_choose_of_coprime dvd_rfl hone))
   have hpos := Nat.gcd_pos_of_pos_left n hk
   exact ⟨by omega, (Nat.gcd_le_left n hk).trans_lt hkn, Nat.gcd_dvd_right k n⟩
 

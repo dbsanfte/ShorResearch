@@ -1,15 +1,8 @@
-import Mathlib.Data.Nat.Totient
-import Mathlib.Tactic
+import ShorResearch.Common
 
 namespace ShorResearch
 
 open scoped BigOperators
-
-/-- The common support of the reduced denominators for orders r and s. -/
-theorem common_order_divisors {r s : ℕ} (hr : r ≠ 0) (hs : s ≠ 0) :
-    r.divisors ∩ s.divisors = (r.gcd s).divisors := by
-  ext d
-  simp [Nat.mem_divisors, hr, hs, Nat.dvd_gcd_iff, Nat.gcd_ne_zero_left hr]
 
 /-- The probability that a denominator from a guessed order s divides v. -/
 theorem guessed_mass_on_divisors (s v : ℕ) (hs : 0 < s) (hv : 0 < v) :

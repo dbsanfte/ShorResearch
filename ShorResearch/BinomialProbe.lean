@@ -1,8 +1,6 @@
-import Mathlib.Data.Nat.Choose.Basic
 import Mathlib.Data.Nat.Factorization.Basic
-import Mathlib.Data.Nat.Prime.Basic
-import Mathlib.Data.ZMod.Basic
-import Mathlib.Tactic
+import ShorResearch.BinomialThinning
+import ShorResearch.Common
 
 namespace ShorResearch
 
@@ -19,41 +17,19 @@ theorem signed_choose_prime_power_prefix {p e n : ℕ} (hp : p.Prime)
     (hd : p ∣ n+1) (hm : p^e ∣ n+1) (k : ℕ) (hk : k < 2*p) :
     (-1 : ZMod (p^e))^k * n.choose k =
       if k < p then 1 else 1 - (((n+1)/p : ℕ) : ZMod (p^e)) := by
-  induction k with
-  | zero => simp [hp.pos]
-  | succ j ih =>
-    have hj : j < 2*p := by omega
-    have prev := ih hj
-    rw [signed_choose_step]
-    by_cases he : j+1 = p
-    · have hjp : j < p := by omega
-      simp only [hjp, ↓reduceIte] at prev
-      have top : (n+1).choose (j+1) = ((n+1)/p) * n.choose j := by
-        apply Nat.eq_of_mul_eq_mul_right (show 0 < j+1 by omega)
-        calc
-          _ = (n+1)*n.choose j := (Nat.add_one_mul_choose_eq n j).symm
-          _ = _ := by
-            rw [he]
-            calc
-              _ = (((n+1)/p)*p)*n.choose j := by rw [Nat.div_mul_cancel hd]
-              _ = _ := by ring
-      rw [top, Nat.cast_mul]
-      simp only [show ¬ j+1 < p by omega, ↓reduceIte]
-      linear_combination (1 - (((n+1)/p : ℕ) : ZMod (p^e))) * prev
-    · have hnot : ¬p ∣ j+1 := by
-        rintro ⟨w, hw⟩
-        have hw' : w < 2 := by
-          by_contra! H
-          have bad := Nat.mul_le_mul_left p H
-          omega
-        interval_cases w <;> simp_all
-      have hdiv : p^e ∣ (n+1).choose (j+1)*(j+1) := by
-        rw [← Nat.add_one_mul_choose_eq]
-        exact dvd_mul_of_dvd_left hm _
-      have hcop := hp.coprime_pow_of_not_dvd (m := e) hnot
-      have hz := (ZMod.natCast_eq_zero_iff _ _).2 (hcop.symm.dvd_of_dvd_mul_right hdiv)
-      rw [hz, mul_zero, sub_zero, prev]
-      by_cases hjp : j < p <;> simp [hjp, show j+1 < p ↔ j < p by omega]
+  have hthin := signed_choose_prime_power_thinning hp (by omega : 0 < n + 1) hd hm k
+  rw [Nat.add_sub_cancel] at hthin
+  rw [hthin]
+  by_cases hlt : k < p
+  · simp [hlt, Nat.div_eq_of_lt hlt]
+  · have hq : k / p = 1 := by
+      have h1 : 1 ≤ k / p := (Nat.le_div_iff_mul_le hp.pos).2 (by omega)
+      have h2 : k / p < 2 := (Nat.div_lt_iff_lt_mul hp.pos).2 (by omega)
+      omega
+    have hpos : 1 ≤ (n + 1) / p :=
+      (Nat.le_div_iff_mul_le hp.pos).2 (by simpa using Nat.le_of_dvd (Nat.succ_pos n) hd)
+    rw [hq, ite_eq_right hlt, pow_one, Nat.choose_one_right, Nat.cast_sub hpos, Nat.cast_one]
+    ring
 
 /-- A single equality bit on the exact local prime-power factor changes
 at p and stays changed throughout the rest of this interval. -/
@@ -89,11 +65,8 @@ theorem signed_choose_global_threshold {n : ℕ} (hn : 1 < n+1) (k : ℕ)
     induction k with
     | zero => simp
     | succ j ih =>
-      have cop := Nat.coprime_of_lt_minFac (Nat.succ_ne_zero j) below
-      have hdiv : n+1 ∣ (n+1).choose (j+1)*(j+1) := by
-        rw [← Nat.add_one_mul_choose_eq]
-        exact dvd_mul_right _ _
-      have hz := (ZMod.natCast_eq_zero_iff _ _).2 (cop.dvd_of_dvd_mul_right hdiv)
+      have hz := (ZMod.natCast_eq_zero_iff _ _).2
+        (dvd_choose_below_minFac (Nat.succ_ne_zero j) below)
       rw [signed_choose_step, hz, mul_zero, sub_zero, ih (by omega)]
 
 #print axioms signed_choose_prime_power_prefix

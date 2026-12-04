@@ -9,11 +9,14 @@ At coordinate zero the predecessor is the last coordinate. -/
 def difference (t : K) {n : ℕ} (f : Fin (n+1) → K) : Fin (n+1) → K :=
   Fin.cases (f 0 - t*f (Fin.last n)) (fun i ↦ f i.succ - t*f i.castSucc)
 
+/-- The unit impulse concentrated at coordinate `0` on `Fin (n + 1)`. -/
 def delta (n : ℕ) : Fin (n+1) → K := Fin.cases 1 (fun _ ↦ 0)
 
+/-- The first twisted cyclic inverse column solving `difference t f = delta n`. -/
 def first (t : K) (n : ℕ) (i : Fin (n+1)) : K :=
   t^i.val/(1-t^(n+1))
 
+/-- The squared twisted cyclic inverse column solving `difference t (difference t f) = delta n`. -/
 def second (t : K) (n : ℕ) (i : Fin (n+1)) : K :=
   t^i.val*((i.val:K)+1+((n:K)-(i.val:K))*t^(n+1))/(1-t^(n+1))^2
 
@@ -71,6 +74,21 @@ theorem difference_injective (t : K) (n : ℕ) (ht : t^(n+1) ≠ 1) :
   funext i
   exact sub_eq_zero.mp (by simpa only [hz, mul_zero] using geom i)
 
+/-- The cyclic difference has a unique inverse delta column.
+Any solution has coordinate `1 / (1 - t ^ (n + 1))` at the source. -/
+theorem first_inverse_delta (t : K) (n : ℕ) (ht : t^(n+1) ≠ 1) :
+    (∃! f : Fin (n+1) → K, difference t f = delta n) ∧
+      ∀ f : Fin (n+1) → K, difference t f = delta n →
+        f 0 = 1 / (1 - t^(n+1)) := by
+  have solves : difference t (first t n) = delta n := difference_first t n ht
+  have unique (f : Fin (n+1) → K) (hf : difference t f = delta n) :
+      f = first t n :=
+    difference_injective t n ht (hf.trans solves.symm)
+  refine ⟨⟨first t n, solves, unique⟩, ?_⟩
+  intro f hf
+  rw [unique f hf]
+  simp [first]
+
 /-- The twice-applied cyclic difference has a unique inverse delta column.
 Any solution has the stated coefficient at the source coordinate. -/
 theorem twice_inverse_delta (t : K) (n : ℕ) (ht : t^(n+1) ≠ 1) :
@@ -87,6 +105,7 @@ theorem twice_inverse_delta (t : K) (n : ℕ) (ht : t^(n+1) ≠ 1) :
   rw [unique f hf]
   simp [second]
 
+#print axioms first_inverse_delta
 #print axioms twice_inverse_delta
 
 end ShorResearch.TwistedCycle

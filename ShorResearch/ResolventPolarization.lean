@@ -1,5 +1,5 @@
 import Mathlib.Algebra.CharP.Frobenius
-import Mathlib.Tactic
+import ShorResearch.TwistedCycleInverse
 
 namespace ShorResearch.Polarization
 
@@ -76,6 +76,18 @@ theorem norm_one_power (p r : ℕ) {t : K} (h : t^(p+1) = 1) :
     _ = 1 := by rw [h, one_pow]
   exact eq_inv_of_mul_eq_one_left hr
 
+/-- The return coefficient of the first twisted cyclic inverse coincides
+with `simple`. -/
+theorem first_zero_eq_simple (t : K) (n : ℕ) :
+    TwistedCycle.first t n 0 = simple (t^(n+1)) := by
+  simp [TwistedCycle.first, simple]
+
+/-- The return coefficient of the squared twisted cyclic inverse coincides
+with `coefficient (n+1)`. -/
+theorem second_zero_eq_coefficient (t : K) (n : ℕ) :
+    TwistedCycle.second t n 0 = coefficient (n+1) (t^(n+1)) := by
+  simp [TwistedCycle.second, coefficient]
+
 /-- In characteristic p the conjugate needed by the decoder is simply v^p. -/
 theorem recover_with_frobenius (p r : ℕ) [ExpChar K p] {t : K}
     (h : t^(p+1) = 1) (ht : t^r ≠ 0) (hn : t^r ≠ 1) (h₂ : (2 : K) ≠ 0) :
@@ -84,6 +96,21 @@ theorem recover_with_frobenius (p r : ℕ) [ExpChar K p] {t : K}
     (v-u)/(u^2-u) = (r : K) :=
   recover_from_one_coefficient (frobenius K p) r ht hn (norm_one_power p r h) h₂
 
+/-- End-to-end recovery of the cycle length `n + 1` in characteristic `p` from
+the source coordinate `f 0` of any solution to `(I - tS)² f = δ`. -/
+theorem recover_order_from_twice_inverse (p n : ℕ) [ExpChar K p] {t : K}
+    (h : t^(p+1) = 1) (ht : t^(n+1) ≠ 0) (hn : t^(n+1) ≠ 1) (h₂ : (2 : K) ≠ 0)
+    (f : Fin (n+1) → K)
+    (hf : TwistedCycle.difference t (TwistedCycle.difference t f) = TwistedCycle.delta n) :
+    let v := f 0
+    let u := (v-v^p+1)/2
+    (v-u)/(u^2-u) = ((n+1 : ℕ) : K) := by
+  have hv : f 0 = coefficient (n+1) (t^(n+1)) := by
+    rw [(TwistedCycle.twice_inverse_delta t n hn).2 f hf, coefficient]
+    simp
+  simpa only [hv] using recover_with_frobenius p (n+1) h ht hn h₂
+
 #print axioms recover_with_frobenius
+#print axioms recover_order_from_twice_inverse
 
 end ShorResearch.Polarization

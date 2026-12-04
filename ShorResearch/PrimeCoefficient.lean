@@ -38,4 +38,6 @@ theorem gcd_choose_prime_index {N p : ℕ} (hp : p.Prime) (hd : p ∣ N) :
     rw [hscale, Nat.mul_comm p (q + 1), Nat.gcd_mul_left, hcop,
       Nat.mul_one, Nat.mul_div_cancel _ hpos]
 
+#print axioms gcd_choose_prime_index
+
 end ShorResearch

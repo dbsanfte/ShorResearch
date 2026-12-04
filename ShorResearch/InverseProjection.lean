@@ -1,11 +1,9 @@
 import Mathlib.Algebra.Polynomial.Coeff
-import Mathlib.Algebra.CharP.Lemmas
-import Mathlib.Data.Nat.Choose.Basic
 import Mathlib.Data.ZMod.Basic
 import Mathlib.FieldTheory.Finite.Basic
 import Mathlib.LinearAlgebra.Matrix.Adjugate
 import Mathlib.RingTheory.AdjoinRoot
-import Mathlib.Tactic
+import ShorResearch.Common
 
 namespace ShorResearch
 
@@ -19,16 +17,6 @@ theorem squared_inverse_annihilator {R : Type*} [CommRing R] (x c v u w : R)
       x * (x + c) - x * (x + c)^2 * u - (x + c)^2 := by
   linear_combination x * hshift - (x + c)^2 * hunit
 
-private theorem shifted_power_repeats {R : Type*} [Monoid R] (z : R)
-    {p : ℕ} (hp : 0 < p) (hz : z^p = z) (k : ℕ) :
-    z^((p - 1)*k + 1) = z := by
-  induction k with
-  | zero => simp
-  | succ k ih =>
-    rw [Nat.mul_succ, show (p - 1)*k + (p - 1) + 1 =
-        ((p - 1)*k + 1) + (p - 1) by omega, pow_add, ih]
-    simpa only [← pow_succ', Nat.sub_add_cancel hp] using hz
-
 /-- Evaluation at an eighth root, or at the class of X in a cyclic quotient.
 The value corresponding to the offset is allowed to be arbitrary. -/
 theorem inverse_projection_identity {R : Type*} [CommRing R] (x c : R)
@@ -39,7 +27,7 @@ theorem inverse_projection_identity {R : Type*} [CommRing R] (x c : R)
   apply squared_inverse_annihilator
   · obtain ⟨k, hk⟩ := hq
     rw [← pow_add, show 2 + q = (p - 1)*k + 1 by omega]
-    exact shifted_power_repeats _ hp hfrob k
+    exact pow_periodic_step _ hp hfrob k
   · obtain ⟨k, hk⟩ := hw
     rw [← pow_succ', hk, pow_mul, hx, one_pow]
 
@@ -115,13 +103,13 @@ theorem eighth_root_defect_period_five {R : Type*} [CommRing R] [CharP R 5]
     (x c : R) (hx : x^8 = 1) (hc : c^25 = c) (n : ℕ) (hn : n % 24 = 17) :
     (c+x)^n - x^n - c^n = (c+x)^17 - x^17 - c^17 := by
   let : Fact (Nat.Prime 5) := ⟨by decide⟩
-  have hx25 : x^25 = x := by
-    rw [show 25 = 8*3+1 by decide, pow_succ, pow_mul, hx, one_pow, one_mul]
+  have hx25 : x^25 = x :=
+    pow_eq_self_of_pow_eq_one x (by decide : 0 < 25) (by decide : 8 ∣ 25 - 1) hx
   have hsum : (c+x)^25 = c+x := by
     simpa only [show 5^2 = 25 by decide, hc, hx25] using add_pow_char_pow c x 5 2
   have hperiod (z : R) (hz : z^25 = z) : z^n = z^17 := by
     have he : n = ((25-1)*(n/24) + 1) + 16 := by omega
-    rw [he, pow_add, shifted_power_repeats z (by decide : 0 < 25) hz, ← pow_succ']
+    rw [he, pow_add, pow_periodic_step z (by decide : 0 < 25) hz, ← pow_succ']
   rw [hperiod _ hsum, hperiod x hx25, hperiod c hc]
 
 #print axioms eighth_root_defect_period_five
@@ -143,11 +131,7 @@ theorem folded_fourth_minor_zero (p q : ℕ) [Fact p.Prime]
   have hx8 : φ X ^ 8 = 1 := by
     have hz : φ A = 0 := AdjoinRoot.mk_self
     simpa only [A, map_sub, map_pow, map_one, sub_eq_zero] using hz
-  have hxp : φ X ^ p = φ X := by
-    obtain ⟨k, hk⟩ := hm
-    calc
-      φ X ^ p = φ X ^ (8*k+1) := congrArg (fun e : ℕ ↦ φ X ^ e) (by omega)
-      _ = _ := by rw [pow_succ, pow_mul, hx8, one_pow, one_mul]
+  have hxp : φ X ^ p = φ X := pow_eq_self_of_pow_eq_one (φ X) hp hm hx8
   have hcp : φ (C c) ^ p = φ (C c) := by rw [← map_pow, ← C_pow, ZMod.pow_card]
   have hsp : (φ X + φ (C c)) ^ p = φ X + φ (C c) := by
     simpa only [map_pow, map_add, hxp, hcp] using

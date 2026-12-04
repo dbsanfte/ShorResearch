@@ -1,6 +1,5 @@
 import Mathlib.Data.Nat.Factorization.Basic
-import Mathlib.Data.Nat.Totient
-import Mathlib.Tactic
+import ShorResearch.Common
 
 namespace ShorResearch
 
@@ -11,11 +10,7 @@ theorem lag_gcd_sum_floor {d : ℕ} (hd : d ≠ 0) (D : ℕ) :
       ∑ g ∈ d.divisors, (D/g)*g.totient := by
   have per_lag (j : ℕ) : (j+1).gcd d =
       ∑ g ∈ d.divisors, if g ∣ j+1 then g.totient else 0 := by
-    have hset : d.divisors.filter (fun g => g ∣ j+1) = ((j+1).gcd d).divisors := by
-      ext g
-      have hg : (j+1).gcd d ≠ 0 := (Nat.gcd_pos_of_pos_left d (Nat.succ_pos j)).ne'
-      simp [Nat.mem_divisors, hd, hg, Nat.dvd_gcd_iff, and_comm]
-    rw [← Finset.sum_filter, hset, Nat.sum_totient]
+    rw [← Finset.sum_filter, divisors_filter_dvd hd (Nat.succ_ne_zero j), Nat.sum_totient]
   simp_rw [per_lag]
   rw [Finset.sum_comm]
   apply Finset.sum_congr rfl

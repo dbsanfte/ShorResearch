@@ -6,18 +6,20 @@ open scoped ComplexOrder
 
 namespace ShorResearch
 
-variable {ι κ : Type*} [Fintype ι] [Fintype κ] [DecidableEq κ]
+variable {ι κ : Type*} [Fintype κ] [DecidableEq κ]
 
 /-- Rows of `E` are evaluations at primitive phases and columns label
 the input polynomials. Weights need only be positive on these rows. -/
 noncomputable def phaseGram (E : Matrix κ ι ℂ) (w : κ → ℝ) : Matrix ι ι ℂ :=
   Eᴴ * diagonal (fun k ↦ (w k : ℂ)) * E
 
-theorem phaseGram_posSemidef (E : Matrix κ ι ℂ) (w : κ → ℝ) (hw : ∀ k, 0 < w k) :
+theorem phaseGram_posSemidef [Finite ι] (E : Matrix κ ι ℂ) (w : κ → ℝ) (hw : ∀ k, 0 < w k) :
     (phaseGram E w).PosSemidef := by
   have hd : (diagonal (fun k ↦ (w k : ℂ))).PosDef :=
     .diagonal (fun k ↦ Complex.zero_lt_real.mpr (hw k))
   exact hd.posSemidef.conjTranspose_mul_mul_same E
+
+variable [Fintype ι]
 
 /-- A positive quadratic energy is lost precisely when all the evaluations vanish. -/
 theorem phaseGram_energy_zero_iff (E : Matrix κ ι ℂ) (w : κ → ℝ) (hw : ∀ k, 0 < w k)

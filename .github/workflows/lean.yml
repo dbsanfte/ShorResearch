@@ -20,6 +20,12 @@ jobs:
           use-github-cache: false
       - name: Fetch prebuilt Mathlib imports
         run: |
-          awk '/^import Mathlib/ { print $2 }' ShorResearch/*.lean | sort -u | xargs lake exe cache get
-      - name: Build all research modules
-        run: lake build
+          awk '/^import Mathlib/ { print $2 }' ShorResearch.lean ShorResearch/*.lean | sort -u | xargs lake exe cache get
+      - name: Build all modules in strict paranoid mode
+        run: lake build --wfail
+      - name: Run Batteries environment linters
+        run: lake lint
+      - name: Run paranoid axiom, kernel, and source-hygiene audit
+        run: lake test
+      - name: Re-verify umbrella module with trust level 0
+        run: lake env lean --trust=0 -DwarningAsError=true ShorResearch.lean

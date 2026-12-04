@@ -1,23 +1,9 @@
 import Mathlib.Algebra.Polynomial.Div
-import Mathlib.Algebra.Ring.GeomSum
 import Mathlib.Data.Nat.Choose.Sum
 import Mathlib.Data.Nat.ModEq
-import Mathlib.Data.Nat.Prime.Basic
-import Mathlib.Tactic
+import ShorResearch.Common
 
 namespace ShorResearch
-
-private theorem dvd_choose_below_minFac {N k : ℕ} (hk : k ≠ 0)
-    (hl : k < N.minFac) : N ∣ N.choose k := by
-  cases k with
-  | zero => contradiction
-  | succ j =>
-    cases N with
-    | zero => simp
-    | succ n =>
-      apply (Nat.coprime_of_lt_minFac hk hl).dvd_of_dvd_mul_right
-      rw [← Nat.add_one_mul_choose_eq]
-      exact dvd_mul_right _ _
 
 /-- Adding any element killed by a power no higher than the least prime
 factor leaves the public Nth power unchanged. Only N = 0 in the semiring
