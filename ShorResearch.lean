@@ -31,7 +31,9 @@ import ShorResearch.ReadoutPhaseTransition
 import ShorResearch.ReadoutLowerBounds
 import ShorResearch.OffDiagonalStructure
 import ShorResearch.PreconditionedReadout
+import ShorResearch.PreconditionedCeiling
 import ShorResearch.SingleWalshReadout
+import ShorResearch.UniformWalshAndHybridBasis
 import ShorResearch.PauliDephasing
 import ShorResearch.WhiteBoxCircuitBarriers
 import ShorResearch.WhiteBoxAlgebraBarriers
