@@ -69,3 +69,6 @@ import ShorResearch.QuantumDepthAndLpBarriers
 import ShorResearch.CommunicationAndWireLowerBounds
 import ShorResearch.CarryAndDeterministicL23Barriers
 import ShorResearch.ObservableCharacterDuality
+import ShorResearch.ConsecutiveModuliAndProofBarriers
+import ShorResearch.EntanglementAndStabilizerBarriers
+import ShorResearch.UniversalConstantDegreeSosBarrier
