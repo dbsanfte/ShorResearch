@@ -39,6 +39,8 @@ import ShorResearch.WhiteBoxCircuitBarriers
 import ShorResearch.WhiteBoxAlgebraBarriers
 import ShorResearch.DoublingRenormalization
 import ShorResearch.ReciprocityAndCollapseBarriers
+import ShorResearch.ThetaLiftAndPathBarriers
+import ShorResearch.AnalyticTraceBarriers
 import ShorResearch.ApproximateDequantBarriers
 import ShorResearch.GeneralQftAndTransferBarriers
 import ShorResearch.FourierLagCount
