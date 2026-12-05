@@ -37,6 +37,8 @@ import ShorResearch.UniformWalshAndHybridBasis
 import ShorResearch.PauliDephasing
 import ShorResearch.WhiteBoxCircuitBarriers
 import ShorResearch.WhiteBoxAlgebraBarriers
+import ShorResearch.DoublingRenormalization
+import ShorResearch.ReciprocityAndCollapseBarriers
 import ShorResearch.ApproximateDequantBarriers
 import ShorResearch.GeneralQftAndTransferBarriers
 import ShorResearch.FourierLagCount
