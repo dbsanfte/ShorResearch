@@ -59,3 +59,13 @@ import ShorResearch.SalieSignal
 import ShorResearch.SalieProduct
 import ShorResearch.ParityDigits
 import ShorResearch.RadixHash
+
+-- Classical factoring barriers, arithmetic descent, quantum depth, and observable duality
+import ShorResearch.ClassicalFactoringBarriers
+import ShorResearch.ArithmeticDescentAndSosBarriers
+import ShorResearch.ReadoutLimitsAndCrtKloosterman
+import ShorResearch.ClassGroupAndSelmerBarriers
+import ShorResearch.QuantumDepthAndLpBarriers
+import ShorResearch.CommunicationAndWireLowerBounds
+import ShorResearch.CarryAndDeterministicL23Barriers
+import ShorResearch.ObservableCharacterDuality
