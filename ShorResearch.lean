@@ -97,3 +97,14 @@ import ShorResearch.AllWidthToeplitzAndCampsPauliBarriers
 import ShorResearch.AverageEntropyWireAndAnnealingCrossingBarriers
 import ShorResearch.SlidingWindowDecodingAndPostQftCampsBarriers
 import ShorResearch.BidegreeSosAndCarryBoundaryBarriers
+
+-- QEC overhead reduction, erasure-converted yokes, qLDPC layouts, and RSA-2048 minimum-qubit bounds
+import ShorResearch.QecSoftGapYokesAndErasureFloors
+import ShorResearch.QecResidueChecksAndPooledShotBarriers
+import ShorResearch.PlanarYokedHammingAndBchCodes
+import ShorResearch.ErasureSoftGapYokedCodes
+import ShorResearch.RegevDualFilterAndSemiclassicalQecBarriers
+import ShorResearch.Strict2dRsa2048ParetoBounds
+import ShorResearch.ErasureBchSub100kRsaLayouts
+import ShorResearch.QldpcBivariateBicycleRsaLayouts
+import ShorResearch.SubTenThousandRsaMinimumBounds
