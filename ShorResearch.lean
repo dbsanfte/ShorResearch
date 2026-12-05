@@ -30,6 +30,8 @@ import ShorResearch.ScatteredReadout
 import ShorResearch.ReadoutPhaseTransition
 import ShorResearch.ReadoutLowerBounds
 import ShorResearch.OffDiagonalStructure
+import ShorResearch.PreconditionedReadout
+import ShorResearch.SingleWalshReadout
 import ShorResearch.PauliDephasing
 import ShorResearch.WhiteBoxCircuitBarriers
 import ShorResearch.WhiteBoxAlgebraBarriers
