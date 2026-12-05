@@ -34,10 +34,12 @@ import ShorResearch.PreconditionedReadout
 import ShorResearch.PreconditionedCeiling
 import ShorResearch.SimultaneousAndSharpCeiling
 import ShorResearch.BlockCodeSimultaneousAndDitherGap
+import ShorResearch.AboveHalfAndLinearReadout
 import ShorResearch.SingleWalshReadout
 import ShorResearch.UniformWalshAndHybridBasis
 import ShorResearch.WalshL43AndOddWeight
 import ShorResearch.SignedShellOperator
+import ShorResearch.RunAutocorrelationAndDirichletShell
 import ShorResearch.PauliDephasing
 import ShorResearch.WhiteBoxCircuitBarriers
 import ShorResearch.WhiteBoxAlgebraBarriers
