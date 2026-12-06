@@ -108,3 +108,6 @@ import ShorResearch.Strict2dRsa2048ParetoBounds
 import ShorResearch.ErasureBchSub100kRsaLayouts
 import ShorResearch.QldpcBivariateBicycleRsaLayouts
 import ShorResearch.SubTenThousandRsaMinimumBounds
+import ShorResearch.SingleAtomErasureSub10kRsaCircuits
+import ShorResearch.Universal2dBptAndCircuitFloors
+import ShorResearch.Helios98QubitRsa2048Barriers
